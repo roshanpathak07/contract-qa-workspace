@@ -62,3 +62,21 @@ export async function getDocumentText(id) {
   if (!res.ok) throw new Error('Could not load the file preview.');
   return res.text();
 }
+
+export async function getChat(id) {
+  const data = await request(`/api/documents/${id}/chat`);
+  return data.messages;
+}
+
+// Returns { messages: [user, assistant], toolCalls }. Can take up to a minute.
+export async function sendChatMessage(id, message) {
+  return request(`/api/documents/${id}/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message }),
+  });
+}
+
+export async function clearChat(id) {
+  return request(`/api/documents/${id}/chat`, { method: 'DELETE' });
+}
