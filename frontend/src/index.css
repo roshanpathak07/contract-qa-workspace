@@ -247,3 +247,153 @@ body {
   background: #fef3c7;
   color: #92400e;
 }
+
+/* ---------- Overview panel ---------- */
+.overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doc-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tab {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.overview-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-top {
+  display: flex;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row .field {
+  flex: 1 1 140px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  font-size: 14px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: var(--accent);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--bad);
+}
+
+.form-msg {
+  margin: 0;
+  font-size: 13px;
+}
+
+.form-msg.ok {
+  color: var(--ok);
+}
+
+.form-msg.bad {
+  color: var(--bad);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-actions .btn.primary {
+  width: auto;
+}
+
+.info {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+
+.preview-body {
+  padding: 0;
+  display: flex;
+}
+
+.preview-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 400px;
+  border: none;
+}
+
+.preview-text {
+  margin: 0;
+  padding: 16px;
+  width: 100%;
+  white-space: pre-wrap;
+  font-size: 13px;
+}

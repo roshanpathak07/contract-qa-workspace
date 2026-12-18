@@ -179,7 +179,11 @@ export default function App() {
           onRetry={handleRetry}
           onReload={reload}
         />
-        <OverviewPanel document={activeDoc} />
+        <OverviewPanel
+          document={activeDoc}
+          analyzing={activeDoc ? generating.has(activeDoc.id) : false}
+          onChanged={reload}
+        />
         <ChatPanel document={activeDoc} />
       </main>
     </div>

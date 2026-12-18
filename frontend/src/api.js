@@ -37,3 +37,28 @@ export async function generateOverview(id) {
   const data = await request(`/api/documents/${id}/overview`, { method: 'POST' });
   return data.overview;
 }
+
+export async function getOverview(id) {
+  try {
+    const data = await request(`/api/documents/${id}/overview`);
+    return data.overview;
+  } catch (err) {
+    if (err.message.startsWith('No overview has been generated')) return null;
+    throw err;
+  }
+}
+
+export async function saveOverview(id, values) {
+  const data = await request(`/api/documents/${id}/overview`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(values),
+  });
+  return data.overview;
+}
+
+export async function getDocumentText(id) {
+  const res = await fetch(`/api/documents/${id}/file`);
+  if (!res.ok) throw new Error('Could not load the file preview.');
+  return res.text();
+}
