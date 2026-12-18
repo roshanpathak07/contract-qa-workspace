@@ -3,6 +3,7 @@ import cors from 'cors';
 import healthRouter from './routes/health.js';
 import documentsRouter from './routes/documents.js';
 import overviewRouter from './routes/overview.js';
+import chatRouter from './routes/chat.js';
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/api/health', healthRouter);
 app.use('/api/documents', documentsRouter);
 app.use('/api/documents/:id/overview', overviewRouter);
+app.use('/api/documents/:id/chat', chatRouter);
 
 // 404 handler for unknown routes
 app.use((req, res) => {
