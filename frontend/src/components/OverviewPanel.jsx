@@ -1,11 +1,16 @@
-export default function OverviewPanel() {
+export default function OverviewPanel({ document }) {
   return (
     <section className="panel">
       <div className="panel-header">Overview</div>
       <div className="panel-body">
-        <p className="placeholder">
-          The AI overview (editable) and a document preview will appear here (Step 10).
-        </p>
+        {document ? (
+          <p>
+            Selected: <strong>{document.original_name}</strong> (id {document.id})
+          </p>
+        ) : (
+          <p className="placeholder">Select or upload a document.</p>
+        )}
+        <p className="placeholder">The editable AI overview and preview come in Step 10.</p>
       </div>
     </section>
   );
