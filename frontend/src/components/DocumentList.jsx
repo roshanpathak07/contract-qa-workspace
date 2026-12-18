@@ -29,6 +29,7 @@ export default function DocumentList({
   onUpload,
   onRetry,
   onReload,
+  onDelete,
 }) {
   const inputRef = useRef(null);
 
@@ -102,16 +103,26 @@ export default function DocumentList({
                   </span>
                   <span className={`badge ${status.cls}`}>{status.label}</span>
                 </button>
-                {needsOverview && (
-                  <div className="doc-actions">
-                    {doc.status === 'failed' && doc.error_message && (
-                      <span className="doc-error">{doc.error_message}</span>
+                <div className="doc-actions">
+                  {needsOverview && doc.status === 'failed' && doc.error_message && (
+                    <span className="doc-error">{doc.error_message}</span>
+                  )}
+                  <div className="doc-links">
+                    {needsOverview && (
+                      <button type="button" className="link" onClick={() => onRetry(doc.id)}>
+                        Generate overview
+                      </button>
                     )}
-                    <button type="button" className="link" onClick={() => onRetry(doc.id)}>
-                      Generate overview
+                    <button
+                      type="button"
+                      className="link danger"
+                      disabled={busy}
+                      onClick={() => onDelete(doc.id)}
+                    >
+                      Delete
                     </button>
                   </div>
-                )}
+                </div>
               </li>
             );
           })}

@@ -135,4 +135,23 @@ router.get('/:id/file', async (req, res, next) => {
   }
 });
 
+
+// DELETE /api/documents/:id  (also removes its overview and chat via ON DELETE CASCADE)
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    const pool = getPool();
+
+    const [rows] = await pool.query('SELECT stored_name FROM documents WHERE id = ?', [id]);
+    if (rows.length === 0) throw httpError('Document not found.', 404);
+
+    await pool.query('DELETE FROM documents WHERE id = ?', [id]);
+    await removeFileQuietly(path.join(UPLOAD_DIR, rows[0].stored_name));
+
+    res.json({ deleted: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 export default router;

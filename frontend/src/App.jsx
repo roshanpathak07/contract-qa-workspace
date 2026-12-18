@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import DocumentList from './components/DocumentList.jsx';
 import OverviewPanel from './components/OverviewPanel.jsx';
 import ChatPanel from './components/ChatPanel.jsx';
-import { generateOverview, listDocuments, uploadDocument } from './api.js';
+import { deleteDocument, generateOverview, listDocuments, uploadDocument } from './api.js';
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const SELECTED_KEY = 'selectedDocumentId';
@@ -150,6 +150,28 @@ export default function App() {
     }
   }
 
+  async function handleDelete(id) {
+    const doc = documents.find((d) => d.id === id);
+    const name = doc ? doc.original_name : "this document";
+    if (!window.confirm(`Delete "${name}" with its overview and chat? This cannot be undone.`)) return;
+
+    setNotice(null);
+    try {
+      await deleteDocument(id);
+      if (selectedId === id) {
+        setSelectedId(null);
+        try {
+          localStorage.removeItem(SELECTED_KEY);
+        } catch {
+          /* storage unavailable, nothing to clear */
+        }
+      }
+      await reload();
+    } catch (err) {
+      setNotice(err.message);
+    }
+  }
+
   function handleRetry(id) {
     const doc = documents.find((d) => d.id === id);
     setNotice(null);
@@ -177,6 +199,7 @@ export default function App() {
           onSelect={selectDocument}
           onUpload={handleUpload}
           onRetry={handleRetry}
+          onDelete={handleDelete}
           onReload={reload}
         />
         <OverviewPanel

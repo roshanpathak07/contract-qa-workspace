@@ -510,3 +510,32 @@ body {
 .chat-input .btn.primary {
   width: auto;
 }
+
+/* ---------- Delete link and error screen ---------- */
+.doc-links {
+  display: flex;
+  gap: 14px;
+}
+
+.link.danger {
+  color: var(--bad);
+}
+
+.link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fatal {
+  max-width: 420px;
+  margin: 15vh auto;
+  padding: 24px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.fatal .btn.primary {
+  width: auto;
+}

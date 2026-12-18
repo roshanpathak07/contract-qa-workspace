@@ -80,3 +80,7 @@ export async function sendChatMessage(id, message) {
 export async function clearChat(id) {
   return request(`/api/documents/${id}/chat`, { method: 'DELETE' });
 }
+
+export async function deleteDocument(id) {
+  return request(`/api/documents/${id}`, { method: 'DELETE' });
+}
