@@ -1,4 +1,4 @@
-// Pure JavaScript: no AI, no database. The LLM calls this through a tool (Step 7B),
+// Pure JavaScript: no AI, no database. The LLM calls this through a tool,
 // so every cost figure in the app comes from here and never from model arithmetic.
 
 function assertNumber(name, value, min, max) {
